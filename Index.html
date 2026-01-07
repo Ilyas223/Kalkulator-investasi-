@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Investasi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app-info">
+      <h1>Kalkulator Investasi</h1>
+      <p>Perencanaan finansial yang tepat adalah kunci kesuksesan investasi. Gunakan alat ini untuk menghitung potensi keuntungan investasi Anda dan dapatkan saran jika hasil kurang dari target.</p>
+      
+      <ul class="features">
+        <li>
+          <i class="fas fa-check-circle"></i>
+          <span>Hitung target investasi dengan akurat</span>
+        </li>
+        <li>
+          <i class="fas fa-check-circle"></i>
+          <span>Pilihan periode investasi fleksibel</span>
+        </li>
+        <li>
+          <i class="fas fa-check-circle"></i>
+          <span>Dapatkan saran jika hasil kurang dari target</span>
+        </li>
+        <li>
+          <i class="fas fa-check-circle"></i>
+          <span>Desain modern dan responsif</span>
+        </li>
+      </ul>
+      
+      <p><i class="fas fa-lightbulb"></i> Tips: Mulai investasi sedini mungkin untuk memaksimalkan bunga berbunga!</p>
+    </div>
+    
+    <div class="calculator">
+      <div class="calculator-header">
+        <h2>Hitung Investasi Anda</h2>
+        <p>Isi formulir di bawah untuk menghitung hasil investasi Anda</p>
+      </div>
+      
+      <!-- Input untuk uang yang sudah terkumpul -->
+      <div class="input-group">
+        <label for="initialInvestment">Uang yang Sudah Terkumpul (Rp)</label>
+        <i class="fas fa-piggy-bank input-icon"></i>
+        <input type="text" id="initialInvestment" placeholder="Contoh: 10.000.000" onkeyup="formatRibuan(this)">
+        <p class="error-message" id="initialInvestmentError">Uang terkumpul harus diisi angka yang valid (lebih dari atau sama dengan 0).</p>
+      </div>
+      
+      <div class="input-group">
+        <label for="targetDana">Target Dana (Rp)</label>
+        <i class="fas fa-bullseye input-icon"></i>
+        <input type="text" id="targetDana" placeholder="Contoh: 1.000.000.000" onkeyup="formatRibuan(this)">
+        <p class="error-message" id="targetDanaError">Target dana harus diisi angka yang valid (lebih dari 0 jika ingin saran).</p>
+      </div>
+      
+      <div class="input-group">
+        <label for="lamaInvestasi">Lama Investasi (tahun)</label>
+        <i class="fas fa-calendar-alt input-icon"></i>
+        <input type="number" id="lamaInvestasi" placeholder="Contoh: 10" min="1">
+        <p class="error-message" id="lamaInvestasiError">Lama investasi wajib diisi dan harus lebih dari 0 tahun.</p>
+      </div>
+      
+      <div class="input-group">
+        <label>Investasi Tiap</label>
+        <div class="period-container">
+          <div class="period-option active" data-value="bulan" onclick="selectPeriod(this)">
+            <i class="fas fa-calendar-week"></i>
+            <span>Bulan</span>
+          </div>
+          <div class="period-option" data-value="tahun" onclick="selectPeriod(this)">
+            <i class="fas fa-calendar-day"></i>
+            <span>Tahun</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="input-group" id="waktuSetorDiv">
+        <label>Waktu Setoran</label>
+        <div class="timing-container">
+          <div class="timing-option active" data-value="awal" onclick="selectTiming(this)">
+            <i class="fas fa-arrow-circle-up"></i>
+            <span>Awal Periode</span>
+          </div>
+          <div class="timing-option" data-value="akhir" onclick="selectTiming(this)">
+            <i class="fas fa-arrow-circle-down"></i>
+            <span>Akhir Periode</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="input-group">
+        <label for="setoranPerPeriode">Setoran per Periode (Rp)</label>
+        <i class="fas fa-wallet input-icon"></i>
+        <input type="text" id="setoranPerPeriode" placeholder="Contoh: 1.000.000" onkeyup="formatRibuan(this)">
+        <p class="error-message" id="setoranPerPeriodeError">Setoran per periode wajib diisi dan harus lebih dari 0.</p>
+      </div>
+      
+      <div class="input-group">
+        <label for="returnPerTahun">Return per Tahun (%)</label>
+        <i class="fas fa-chart-line input-icon"></i>
+        <input type="number" id="returnPerTahun" placeholder="Contoh: 10" step="0.1" min="0">
+        <p class="error-message" id="returnPerTahunError">Return per tahun wajib diisi dan harus lebih dari atau sama dengan 0%.</p>
+      </div>
+      
+      <button class="calculate-btn" onclick="hitungInvestasi()">
+        <i class="fas fa-calculator"></i> Hitung Investasi
+      </button>
+      
+      <div class="result-container" id="result">
+        <div class="result-header">
+          <i class="fas fa-chart-bar"></i>
+          <h3>Hasil Perhitungan</h3>
+        </div>
+        
+        <div class="result-content">
+          <div class="result-box">
+            <h4>Total Investasi</h4>
+            <div class="result-value" id="totalInvestasi">Rp 0</div>
+          </div>
+          
+          <div class="result-box">
+            <h4>Hasil Akhir</h4>
+            <div class="result-value" id="hasilAkhir">Rp 0</div>
+          </div>
+        </div>
+        
+        <div class="result-details">
+          <p>
+            <span>Uang Awal:</span>
+            <span id="detailInitial">Rp 0</span>
+          </p>
+          <p>
+            <span>Keuntungan Investasi:</span>
+            <span id="keuntungan">Rp 0</span>
+          </p>
+          <p>
+            <span>Persentase Keuntungan:</span>
+            <span id="persenKeuntungan">0%</span>
+          </p>
+          <p>
+            <span>Periode Investasi:</span>
+            <span id="detailPeriode">0 bulan</span>
+          </p>
+          <p>
+            <span>Waktu Setoran:</span>
+            <span id="detailWaktuSetor">-</span>
+          </p>
+        </div>
+      </div>
+      
+      <div class="saran-container" id="saran">
+        <div class="saran-header">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h4>Hasil investasi Anda belum mencapai target</h4>
+        </div>
+        
+        <div class="kekurangan-info">
+          <p>Target yang Anda inginkan: <strong id="target-display">Rp 0</strong></p>
+          <p>Hasil investasi Anda: <strong id="hasil-akhir-display">Rp 0</strong></p>
+          <p>Anda kekurangan: <strong id="kekurangan">Rp 0</strong></p>
+        </div>
+        
+        <div class="saran-group">
+          <div class="saran-box">
+            <h5><i class="fas fa-coins"></i> Saran 1: Tingkatkan Setoran</h5>
+            <p>Untuk mencapai target dengan return tahunan yang sama (<strong id="return-sekarang">0%</strong>), tingkatkan setoran per periode menjadi:</p>
+            <div class="saran-value" id="saran-setoran">Rp 0</div>
+            <p class="saran-note">Setoran baru ini akan memastikan Anda mencapai target dengan asumsi return yang sama.</p>
+          </div>
+          
+          <div class="saran-box">
+            <h5><i class="fas fa-chart-line"></i> Saran 2: Tingkatkan Return</h5>
+            <p>Untuk mencapai target dengan setoran yang sama (<strong id="setoran-sekarang">Rp 0</strong> per periode), carilah produk investasi dengan return tahunan:</p>
+            <div class="saran-value" id="saran-return">0%</div>
+            <p class="saran-note">Return baru ini akan memastikan Anda mencapai target dengan setoran yang sama.</p>
+          </div>
+
+          <div class="saran-box">
+            <h5><i class="fas fa-hourglass-half"></i> Saran 3: Perpanjang Waktu</h5>
+            <p>Untuk mencapai target dengan setoran (<strong id="setoran-sekarang-2">Rp 0</strong> per periode) dan return (<strong id="return-sekarang-2">0%</strong>) yang sama, Anda membutuhkan waktu:</p>
+            <div class="saran-value" id="saran-lama-investasi">0 tahun 0 bulan</div>
+            <p class="saran-note">Waktu tambahan ini akan memungkinkan dana Anda bertumbuh hingga mencapai target.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer">
+        <p>&copy; 2025 Kalkulator Investasi. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+  </html>
+                                                                                   
